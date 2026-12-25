@@ -25,7 +25,7 @@
 
   <main>
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective 28 November 2026 · Applies to the Imprint Android app (<code>fr.chetis.imprint</code>) and the Imprint web verifier (<code>imprintproof.app</code>).</p>
+    <p class="meta">Effective 25 December 2026 · Applies to the Imprint Android app (<code>fr.chetis.imprint</code>) and the Imprint web verifier (<code>imprintproof.app</code>).</p>
 
     <section class="short">
       <h2>The short version</h2>
@@ -34,13 +34,14 @@
         <li>Your photos, your position and your sensor readings stay on your phone.</li>
         <li>When you seal a photo, only its fingerprint (a SHA-256 hash) is written on Solana. It does not reveal the photo or the place.</li>
         <li>Seals and fees are public Solana transactions. They are permanent: nobody can delete them, including us.</li>
-        <li>When you export a proof, it contains your exact position. You decide who gets it.</li>
+        <li>When you export a proof, it contains your exact position, unless GPS was off. You decide who gets it.</li>
+        <li>We receive a photo only if you email it to us for the public wall (section 6).</li>
       </ul>
     </section>
 
     <h2>1. Who we are</h2>
     <p>Imprint is developed by SolanaChetis ("we"). Contact: <a href="mailto:solanachetis@gmail.com">solanachetis@gmail.com</a>.</p>
-    <p>We do not receive your photos, positions or sensor readings. The only information we can see is what anyone can see on the Solana blockchain (see section 4).</p>
+    <p>We do not receive your photos, positions or sensor readings, unless you email us a photo and its proof for the wall (section 6). Otherwise, the only information we can see is what anyone can see on the Solana blockchain (see section 4).</p>
 
     <h2>2. What Imprint reads on your phone, and why</h2>
     <p>Imprint asks for these permissions when you tap "Wake up the sensors" on the welcome screen. You can refuse any of them, or revoke them later in Android settings; the related reading is then left out of your imprints.</p>
@@ -77,7 +78,7 @@
     <p>Only you start an export, and you choose where it goes (an app, a contact, your Downloads folder). A proof file contains everything needed to check it:</p>
     <ul>
       <li>the photo;</li>
-      <li>your exact position, its accuracy, its age and its source;</li>
+      <li>your exact position, its accuracy, its age and its source, unless GPS was off;</li>
       <li>the time, and all sensor readings listed above, including the NFC tag ID and text;</li>
       <li>your phone model and Android version;</li>
       <li>the public key of your phone's signing key and its attestation certificates;</li>
@@ -92,21 +93,34 @@
     <h2>5. The web verifier</h2>
     <p>The Imprint web verifier (<a href="https://imprintproof.app/">imprintproof.app</a>) checks a proof entirely in your browser. The photo and proof file are not uploaded anywhere. To check the seal, the page asks a Solana RPC provider (Helius, or PublicNode as a fallback, or an address you enter) about the seal transaction. The page is served as a static site; the hosting provider and the RPC provider can see your IP address.</p>
 
-    <h2>6. What we never do</h2>
+    <h2>6. The wall of proven photos</h2>
+    <p>The wall (<a href="wall.html">imprintproof.app/wall</a>) is a public page. A photo is on it only if you emailed it to us and agreed to its publication.</p>
+    <ul>
+      <li><b>What we receive:</b> your email address, your message, the photo and its proof file. Our mailbox is hosted by Google (Gmail).</li>
+      <li><b>What becomes public:</b> the photo, the title, the name and city you chose to give, and the whole proof file: capture time, sensor readings, phone model and Android version, the public key and certificates of your phone's signing key, your public wallet address and the seal transaction. Anyone can link that wallet address to its other public transactions.</li>
+      <li><b>Where it is stored:</b> the published photos and proofs are hosted by Cloudflare, which also serves this site and can see the IP address of visitors. They are not kept in the site's public code repository.</li>
+      <li><b>What we refuse:</b> a proof that contains a position or an NFC tag, a recognisable person who did not agree, any child, and any photo that shows an address, a number plate or a document.</li>
+      <li><b>What stays private:</b> your email address is never published. We use it only to answer you about your photo.</li>
+      <li><b>Why we may do this:</b> your consent. You can withdraw it at any time.</li>
+      <li><b>Removal:</b> write to <a href="mailto:solanachetis@gmail.com">solanachetis@gmail.com</a>, from the same address if you can. We delete the photo and its proof from the site and from its storage. A browser that already showed it may keep it for a few minutes. A copy may remain in search engines or with someone who saved it. The seal on Solana cannot be deleted.</li>
+      <li><b>How long:</b> the photo stays on the wall until you ask for its removal or we close the wall. You can ask us to delete your email at any time.</li>
+    </ul>
+
+    <h2>7. What we never do</h2>
     <ul>
       <li>No account, no sign-up, no email collection in the app.</li>
       <li>No analytics, tracking or advertising SDK.</li>
-      <li>No selling or sharing of your data: we do not have it.</li>
+      <li>No selling of your data. The only data we publish is what you send us for the wall.</li>
       <li>No recording of audio, and no background location.</li>
     </ul>
 
-    <h2>7. Children</h2>
-    <p>Imprint uses a crypto wallet and is not intended for people under 18. We do not knowingly collect data from children; in fact Imprint sends us no personal data at all.</p>
+    <h2>8. Children</h2>
+    <p>Imprint uses a crypto wallet and is not intended for people under 18. We do not knowingly collect data from children. The app itself sends us no personal data, and the wall is for people aged 18 or over.</p>
 
-    <h2>8. Your choices and rights</h2>
-    <p>Your imprints are on your phone: you can view, export and delete them at any time. Data written on Solana cannot be changed or deleted by anyone. For any question about your privacy, write to <a href="mailto:solanachetis@gmail.com">solanachetis@gmail.com</a>. If you live in the European Union, you can also contact your data protection authority (in France, the CNIL).</p>
+    <h2>9. Your choices and rights</h2>
+    <p>Your imprints are on your phone: you can view, export and delete them at any time. Data written on Solana cannot be changed or deleted by anyone. If you sent us a photo for the wall, you can ask to see, correct or delete what we hold about you. For any question about your privacy, write to <a href="mailto:solanachetis@gmail.com">solanachetis@gmail.com</a>. If you live in the European Union, you can also contact your data protection authority (in France, the CNIL).</p>
 
-    <h2>9. Changes</h2>
+    <h2>10. Changes</h2>
     <p>If this policy changes, the new version is published at this address with a new effective date.</p>
   </main>
 </div>

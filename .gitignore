@@ -1,0 +1,2 @@
+# Wall photos are hosted outside Git (Cloudflare R2): a removed photo must not stay in the history.
+/wall/

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https://photos.imprintproof.app; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://photos.imprintproof.app; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Imprint wall</title>
+<meta name="description" content="Photos signed by a Seeker's secure chip and sealed on Solana. Open any of them and check its proof.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='24 24 60 60'%3E%3Cpath d='M29.57,45.11 A26,26 0 1,1 29.57,62.89 M60.84,72.79 A20,20 0 1,1 72.79,60.84 M61,41.88 A14,14 0 1,1 47,41.88 M50,60.93 A8,8 0 1,1 58,60.93' fill='none' stroke='%235B3FA0' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Archivo Narrow"; src: url(fonts/archivo-narrow.woff2) format("woff2"); font-weight: 400 700; }
+@font-face { font-family: "Courier Prime"; src: url(fonts/courier-prime-bold.woff2) format("woff2"); font-weight: 700; }
+:root {
+  --bg: #ede6f2; --paper: #fbf8fc; --surface: #f6f1f9; --line: #cdbedd; --text: #1c2a4a; --muted: #5e5670;
+  --violet: #5b3fa0; --green: #1f7a5a; --red: #c8323c; --navy: #1c2a4a;
+  --mono: "Courier Prime", Consolas, monospace; --narrow: "Archivo Narrow", "Arial Narrow", sans-serif;
+  --out: cubic-bezier(.16, 1, .3, 1); --r: 5px;
+  scrollbar-color: var(--violet) var(--bg);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--text); font: 16px/1.55 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; background: var(--bg) repeating-radial-gradient(circle at 78% 210px, transparent 0 13px, rgba(205,190,221,.6) 13px 14px); }
+::selection { background: var(--violet); color: #fff; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--violet); text-underline-offset: 3px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { text-wrap: balance; letter-spacing: -.035em; line-height: 1.02; font-weight: 800; }
+.wrap { width: min(1440px, 100% - 48px); margin-inline: auto; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; }
+nav { display: flex; gap: 26px; font-weight: 600; font-size: 15px; }
+nav a { text-decoration: none; padding: 10px 0; } nav a:hover { text-decoration: underline; }
+nav [aria-current] { color: var(--text); text-decoration: underline; text-decoration-thickness: 2px; }
+
+.hero { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 28px 56px; padding: 30px 0 34px; }
+h1 { font-size: clamp(42px, 6vw, 88px); max-width: 15ch; }
+.hero p { margin-top: 16px; max-width: 52ch; font-size: 18px; color: var(--muted); }
+.act { display: flex; align-items: center; gap: 12px 20px; flex-wrap: wrap; margin-top: 24px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 2px solid var(--violet); background: var(--violet); color: #fff; font-weight: 700; text-decoration: none; transition: background .2s; }
+.btn:hover { background: #48308a; } .btn.line { background: var(--paper); color: var(--violet); } .btn.line:hover { background: #e6dcf3; }
+
+/* The postmark carries the weekly theme and filters the sheet. */
+.mark { position: relative; width: 236px; aspect-ratio: 1; border-radius: 50%; border: 5px solid var(--violet); background: var(--paper); color: var(--violet); rotate: -8deg; padding: 34px 26px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: rotate .5s var(--out), background .25s, color .25s; }
+.mark::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; border: 2px dashed currentColor; }
+.mark:hover { rotate: -3deg; }
+.mark span { font: 700 14px var(--narrow); } .mark b { font: 700 23px/1.05 var(--narrow); text-transform: uppercase; margin: 6px 0 8px; }
+.mark i { font: 700 14px var(--narrow); text-decoration: underline; text-underline-offset: 3px; }
+.mark[aria-pressed=true] { background: var(--violet); color: #fff; }
+
+.bar { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; padding: 0 4px 12px; }
+.bar h2 { font-size: 26px; letter-spacing: -.02em; } .bar p { font: 700 17px var(--mono); }
+.sheet { background: var(--paper); padding: 26px; box-shadow: 0 30px 60px -28px rgba(40,22,84,.45), 0 2px 5px rgba(40,22,84,.12); }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, 1fr); grid-auto-flow: dense; gap: 6px; position: relative; }
+/* Giant fingerprint printed under the sheet: it shows through the slots still to fill. */
+.under { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.grid li { position: relative; aspect-ratio: 3/4; } .grid li.big { grid-area: span 2 / span 2; }
+.stamp { display: block; position: absolute; inset: 0; width: 100%; height: 100%; padding: 9px; border: 0; background: #e2d6ee;
+  -webkit-mask: radial-gradient(50% 50%, #0000 62%, #000 66%) calc(-1*var(--r)) calc(-1*var(--r)) / calc(2*var(--r)) calc(2*var(--r)) round, linear-gradient(#000 0 0) content-box no-repeat;
+          mask: radial-gradient(50% 50%, #0000 62%, #000 66%) calc(-1*var(--r)) calc(-1*var(--r)) / calc(2*var(--r)) calc(2*var(--r)) round, linear-gradient(#000 0 0) content-box no-repeat; }
+.pic { display: block; position: relative; width: 100%; height: 100%; overflow: hidden; }
+.pic img { width: 100%; height: 100%; display: block; object-fit: cover; transition: scale .7s var(--out); }
+.no { position: absolute; left: 0; bottom: 0; background: #e2d6ee; color: var(--text); font: 700 14px/1 var(--mono); padding: 6px 8px 2px 1px; }
+.big .no { font-size: 19px; padding: 8px 12px 3px 2px; }
+.cap { position: absolute; inset: 0 0 auto; padding: 12px 12px 34px; text-align: left; color: #fff; font-weight: 700; line-height: 1.2; font-size: 14px; background: linear-gradient(rgba(16,10,40,.8), transparent); opacity: 0; translate: 0 -8px; transition: opacity .25s, translate .4s var(--out); }
+.big .cap { font-size: 19px; }
+.grid li { transition: scale .5s var(--out), opacity .35s, filter .35s; }
+.grid li.on:hover, .grid li.on:focus-within { scale: 1.07; z-index: 3; filter: drop-shadow(0 12px 14px rgba(28,14,66,.4)); }
+.grid li.on:hover .cap, .grid li.on:focus-within .cap { opacity: 1; translate: 0; } .grid li.on:hover img { scale: 1.05; }
+.stamp:focus-visible .pic { box-shadow: inset 0 0 0 4px var(--violet); }
+.grid.theme li.on:not(.th) { opacity: .16; filter: grayscale(1); }
+.void { position: absolute; inset: 0; border: 2px dashed var(--line); display: grid; place-items: center; font: 700 17px var(--mono); color: #75688c; }
+.next { position: absolute; inset: 0; border: 3px dashed var(--violet); background: rgba(246,241,249,.93); color: var(--violet); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; text-decoration: none; padding: 16px; transition: background .2s, color .2s; }
+.next b { font: 800 clamp(24px, 2.5vw, 38px)/1.02 Archivo; letter-spacing: -.03em; } .next span { margin-top: 10px; font-weight: 600; font-size: 15px; }
+.next em { font: 700 19px var(--mono); margin-bottom: 12px; } .next:hover { background: var(--violet); color: #fff; }
+
+.join { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px 88px; padding: 104px 0 96px; }
+h2 { font-size: clamp(32px, 3.6vw, 52px); }
+.steps { list-style: none; counter-reset: s; margin: 34px 0 32px; padding: 0; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 54px 1fr; gap: 18px; padding: 18px 0; border-top: 2px dashed var(--line); }
+.steps li::before { content: counter(s); width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--violet); color: var(--violet); display: grid; place-items: center; font: 700 21px/1 var(--mono); padding-top: 3px; rotate: -7deg; }
+h3 { font-size: 19px; line-height: 1.3; } .steps p, .rules p { color: var(--muted); max-width: 54ch; }
+.rules { background: var(--paper); border: 2px solid var(--green); border-radius: 14px; padding: 32px; align-self: start; }
+.rules h2 { font-size: 28px; color: var(--green); letter-spacing: -.02em; } .rules ul { margin: 20px 0; padding: 0; list-style: none; display: grid; gap: 16px; }
+.rules li { position: relative; padding-left: 24px; } .rules li::before { content: ""; position: absolute; left: 0; top: 8px; width: 9px; height: 9px; border-radius: 50%; border: 2.5px solid var(--green); }
+#say { min-height: 24px; margin-top: 12px; font-weight: 600; color: var(--violet); }
+footer { color: #a9b0c6; background: var(--navy); font-size: 13px; padding: 22px 16px 28px; text-align: center; } footer a { color: #ede6f2; }
+.lang { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); overflow: hidden; }
+.lang button { border: 0; background: transparent; color: var(--muted); font: 700 13px var(--narrow); min-width: 44px; min-height: 36px; padding: 0; } .lang button.on { background: var(--violet); color: #fff; }
+.right { display: flex; align-items: center; gap: 24px; } a.brand { color: var(--text); text-decoration: none; }
+.board + .board { margin-top: 56px; } .gone { background: rgba(226,214,238,.5); font-size: 13px; }
+[hidden] { display: none !important; }
+
+dialog { border: 0; padding: 0; width: min(980px, 100vw - 32px); max-height: calc(100dvh - 32px); background: var(--bg); color: var(--text); border-radius: 16px; overflow: auto; box-shadow: 0 40px 90px -20px rgba(16,8,44,.7); }
+dialog::backdrop { background: rgba(24,16,52,.74); } dialog[open] { animation: up .45s var(--out); }
+@keyframes up { from { translate: 0 26px; opacity: .4; } }
+.view { display: grid; grid-template-columns: 1fr 1fr; }
+.shot { position: relative; padding: 30px 0 30px 30px; } .shot .stamp { position: static; height: auto; aspect-ratio: 3/4; --r: 7px; padding: 13px; background: #fff; cursor: default; }
+.seal { position: absolute; right: -26px; bottom: 60px; border: 5px solid var(--green); outline: 2px solid var(--green); outline-offset: -10px; border-radius: 12px; background: rgba(251,248,252,.95); color: var(--green); padding: 15px 22px 12px; font: 700 30px/1 var(--narrow); text-transform: uppercase; rotate: -7deg; z-index: 2; }
+.seal small { display: block; font: 700 14px var(--mono); text-transform: none; margin-top: 5px; }
+.seal { animation: strike .42s var(--out); } @keyframes strike { from { scale: 1.9; opacity: 0; filter: blur(5px); } }
+.info { padding: 34px 34px 28px 46px; display: flex; flex-direction: column; }
+.info h2 { font-size: 34px; padding-right: 40px; } .meta { color: var(--muted); margin: 10px 0 20px; }
+.facts { margin: 20px 0 24px; } .facts dt { flex: none; } .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 2px dashed var(--line); } .facts dt { color: var(--muted); } .facts dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.note { font-size: 14px; color: var(--muted); margin-top: 14px; } .mv { display: flex; justify-content: space-between; margin-top: auto; padding-top: 18px; }
+.mv button { background: none; border: 0; min-height: 44px; font-weight: 700; color: var(--violet); padding: 0; } .mv button:hover { text-decoration: underline; }
+.x { position: absolute; right: 14px; top: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--paper); display: grid; place-items: center; z-index: 4; } .x svg { width: 18px; stroke: var(--text); stroke-width: 2.6; stroke-linecap: round; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; } .mark { width: 200px; padding: 22px; } .mark b { font-size: 23px; } .grid { grid-template-columns: repeat(4, 1fr); } .join { grid-template-columns: 1fr; padding: 72px 0; }
+}
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 32px); } nav a:not(:first-child) { display: none; } .right { gap: 14px; } .hero { padding: 14px 0 26px; } .hero p { font-size: 17px; }
+  .act .btn { width: 100%; } .mark { width: 100%; aspect-ratio: auto; border-radius: 14px; rotate: none; padding: 20px; } .mark::before { border-radius: 8px; inset: 6px; } .mark:hover { rotate: none; } .mark b br { display: none; }
+  .sheet { margin-inline: -16px; padding: 12px 10px; } .bar h2 { font-size: 23px; } .grid { gap: 4px; grid-template-columns: repeat(3, 1fr); } .stamp { padding: 7px; --r: 4px; } .no { font-size: 13px; } .rules { padding: 24px 20px; }
+  .view { grid-template-columns: 1fr; } .shot { padding: 18px 88px 0; } .seal { right: 30px; bottom: 16px; font-size: 23px; padding: 13px 18px 10px; } .info { padding: 18px 20px; } .meta { margin: 6px 0 12px; } .facts { margin: 14px 0; } .facts div { padding: 8px 0; } .info h2 { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><svg width="32" height="32" viewBox="24 24 60 60" aria-hidden="true"><path id="logo" d="M29.57,45.11 A26,26 0 1,1 29.57,62.89 M60.84,72.79 A20,20 0 1,1 72.79,60.84 M61,41.88 A14,14 0 1,1 47,41.88 M50,60.93 A8,8 0 1,1 58,60.93" fill="none" stroke="#5b3fa0" stroke-width="3.6" stroke-linecap="round"/></svg>Imprint</a>
+    <div class="right">
+      <nav><a data-t="navVerify" data-href="./"></a><a href="#wall" data-t="navWall" aria-current="page"></a><a href="#join" data-t="navJoin"></a></nav>
+      <div class="lang" role="group" aria-label="Language"><button type="button" id="en">EN</button><button type="button" id="fr">FR</button></div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <h1 data-t="h1"></h1>
+        <p data-t="lead"></p>
+        <div class="act"><a class="btn" href="#join" data-t="add"></a></div>
+      </div>
+      <button type="button" class="mark" id="theme" aria-pressed="false" hidden><span data-t="themeOf"></span><b id="themeName"></b><i id="themeTxt"></i></button>
+    </section>
+    <section id="wall"><p id="err" role="status"></p></section>
+    <section class="join" id="join">
+      <div>
+        <h2 data-t="joinTitle"></h2>
+        <ol class="steps">
+          <li><div><h3 data-t="s1"></h3><p data-t="s1b"></p></div></li>
+          <li><div><h3 data-t="s2"></h3><p data-t="s2b"></p></div></li>
+          <li><div><h3 data-t="s3"></h3><p data-t="s3b"></p></div></li>
+        </ol>
+        <div class="act"><a class="btn" id="mail" data-t="mail"></a><button type="button" class="btn line" id="copy" data-t="copy"></button></div>
+        <p id="say" role="status"></p>
+      </div>
+      <aside class="rules">
+        <h2 data-t="before"></h2>
+        <ul><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li></ul>
+        <p data-t="limits"></p>
+      </aside>
+    </section>
+  </main>
+</div>
+<footer><a data-t="navVerify" data-href="./"></a> · <a href="privacy.html" data-t="privacy"></a> · <a href="terms.html" data-t="terms"></a> · © 2026 SolanaChetis</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <button type="button" class="x" id="close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
+  <div class="view">
+    <div class="shot"><div class="stamp"><span class="pic"><img id="di" alt=""><span class="no" id="dn"></span></span></div><div class="seal" id="seal"><span data-t="sealed"></span><small id="ds"></small></div></div>
+    <div class="info"><h2 id="dt"></h2><dl class="facts" id="facts"></dl>
+      <a class="btn" id="verify" data-t="verify"></a><p class="note" data-t="verifyNote"></p>
+      <div class="mv" id="mv"><button type="button" id="prev" data-t="prev"></button><button type="button" id="nextp" data-t="next"></button></div></div>
+  </div>
+</dialog>
+<script>
+"use strict";
+// The wall lists what photos.json says; add-to-wall.py fills it. This page never says a photo is authentic:
+// "Check the proof" opens the verifier (./?wall=<id>), the only place where the five checks run.
+// Wall photos are not in this repository: they live in Cloudflare R2, so a removed photo is really deleted.
+// On this computer (localhost) the local wall/ folder is used instead.
+const WALL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "wall/" : "https://photos.imprintproof.app/";
+const MAIL = "solanachetis@gmail.com";
+const PER_SHEET = 36, BIG = [2, 9, 15, 20];
+const I18N = {
+  en: {
+    title: "The Imprint wall", navVerify: "Verify a photo", navWall: "The wall", navJoin: "Take part",
+    h1: "The wall of proven photos", lead: "Each photo was signed by a Seeker's chip, then sealed on Solana. Tap one to see where its proof comes from.",
+    add: "Add my photo", themeOf: "This week's theme", themeOn: "See these photos", themeOff: "See every photo",
+    sheet: "Sheet no. {0}", count1: "{0} photo out of {1}", count: "{0} photos out of {1}", yours: "Yours here?", free: "Next free place", gone: "removed", photo: "Photo {0}: {1}",
+    joinTitle: "Your photo on the wall",
+    s1: "Turn GPS off in Imprint", s1b: "Do it in the camera, before the photo. A proof that contains a position is refused.",
+    s2: "Take the photo and seal it", s2b: "Follow this week's theme, or show whatever you like.",
+    s3: "Email the photo and its proof", s3b: "In Imprint, tap “Save photo + proof to phone”. Then attach both files from Download/Imprint, as they are. We look at every photo before it goes up.",
+    mail: "Prepare the email", copy: "Copy the text", copied: "Text copied. Send it to {0} with both files.", copyFail: "Copying failed. Write to {0} with both files.",
+    before: "Before you send", r1: "No recognisable face without that person's consent, and never a child.", r2: "No address, number plate, document or private screen.",
+    r3: "The proof shows your public wallet address, the time and your phone model: everyone will be able to see them.", r4: "You can ask for your photo to be removed at any time. The seal on Solana stays.",
+    limits: "A proof shows what the phone recorded and when. It does not say whether the scene was staged.",
+    privacy: "Privacy", terms: "Terms of use", sealed: "Sealed", taken: "Taken", sealedOn: "Sealed on Solana", by: "By", place: "Place",
+    verify: "Check the proof", verifyNote: "The verifier runs the five checks in your browser.", prev: "Previous", next: "Next", close: "Close", loadErr: "The wall could not be loaded. Reload the page.",
+    subject: "A photo for the Imprint wall",
+    body: "Title of the photo:\nFirst name or nickname to show (optional):\nCity to show (optional):\n\nI attach the photo (.jpg) and its proof (.proof.json).\n\nI am 18 or over, I took this photo, and I agree to the photo, its proof and my public wallet address being published on imprintproof.app. I can ask for it to be removed at any time.",
+  },
+  fr: {
+    title: "Le mur Imprint", navVerify: "Vérifier une photo", navWall: "Le mur", navJoin: "Participer",
+    h1: "Le mur des photos prouvées", lead: "Chaque photo a été signée par la puce d'un Seeker, puis scellée sur Solana. Touchez-en une pour voir d'où vient sa preuve.",
+    add: "Ajouter ma photo", themeOf: "Thème de la semaine", themeOn: "Voir ces photos", themeOff: "Revoir toutes les photos",
+    sheet: "Planche n° {0}", count1: "{0} photo sur {1}", count: "{0} photos sur {1}", yours: "La vôtre ici ?", free: "Prochaine place libre", gone: "retirée", photo: "Photo {0} : {1}",
+    joinTitle: "Votre photo sur le mur",
+    s1: "Coupez le GPS dans Imprint", s1b: "Faites-le dans l'appareil photo, avant la prise. Une preuve qui contient une position est refusée.",
+    s2: "Prenez la photo et scellez-la", s2b: "Suivez le thème de la semaine, ou montrez ce que vous voulez.",
+    s3: "Envoyez la photo et sa preuve par e-mail", s3b: "Dans Imprint, touchez « Enregistrer photo + preuve sur le téléphone ». Joignez ensuite les deux fichiers du dossier Download/Imprint, tels quels. Nous regardons chaque photo avant de l'afficher.",
+    mail: "Préparer l'e-mail", copy: "Copier le texte", copied: "Texte copié. Envoyez-le à {0} avec les deux fichiers.", copyFail: "La copie a échoué. Écrivez à {0} avec les deux fichiers.",
+    before: "Avant d'envoyer", r1: "Pas de visage reconnaissable sans l'accord de la personne, et jamais d'enfant.", r2: "Pas d'adresse, de plaque, de document ni d'écran privé.",
+    r3: "La preuve montre l'adresse publique de votre wallet, l'heure et le modèle du téléphone : tout le monde pourra les voir.", r4: "Vous pouvez demander le retrait de votre photo à tout moment. Le sceau sur Solana, lui, reste.",
+    limits: "Une preuve montre ce que le téléphone a enregistré et quand. Elle ne dit pas si la scène a été jouée.",
+    privacy: "Confidentialité", terms: "Conditions d'utilisation", sealed: "Scellée", taken: "Prise le", sealedOn: "Scellée le", by: "Par", place: "Lieu",
+    verify: "Vérifier la preuve", verifyNote: "Le vérificateur fait les cinq contrôles dans votre navigateur.", prev: "Précédente", next: "Suivante", close: "Fermer", loadErr: "Le mur n'a pas pu être chargé. Rechargez la page.",
+    subject: "Une photo pour le mur Imprint",
+    body: "Titre de la photo :\nPrénom ou pseudo à afficher (facultatif) :\nVille à afficher (facultatif) :\n\nJe joins la photo (.jpg) et sa preuve (.proof.json).\n\nJ'ai 18 ans ou plus, j'ai pris cette photo et j'accepte que la photo, sa preuve et l'adresse publique de mon wallet soient publiées sur imprintproof.app. Je peux demander son retrait à tout moment.",
+  },
+};
+const $ = (id) => document.getElementById(id);
+const asked = new URLSearchParams(location.search).get("lang");
+let lang = asked === "fr" || asked === "en" ? asked : (navigator.language || "").toLowerCase().startsWith("fr") ? "fr" : "en";
+const t = (k, ...a) => I18N[lang][k].replace(/\{(\d)\}/g, (_, i) => a[i]);
+// Titles, names and places come from strangers: always set as text, never as HTML.
+function el(tag, props = {}, ...kids) { const e = document.createElement(tag); for (const [k, v] of Object.entries(props)) k in e ? (e[k] = v) : e.setAttribute(k, v); e.append(...kids); return e; }
+const day = (ms) => new Date(ms).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+let data = null, themed = false, cur = 0;
+const shown = () => data.photos.map((p, i) => (p.removed ? -1 : i)).filter((i) => i >= 0);
+
+function slot(n, pos) {
+  const p = data.photos[n - 1], li = el("li", { className: BIG.includes(pos) ? "big" : "" });
+  if (p && p.removed) li.append(el("span", { className: "void gone" }, t("gone")));
+  else if (p) {
+    li.classList.add("on"); if (data.theme && p.theme === data.theme.id) li.classList.add("th");
+    const b = el("button", { type: "button", className: "stamp", "aria-label": t("photo", n, p.title) }, el("span", { className: "pic" },
+      el("img", { src: `${WALL}${p.id}.thumb.jpg`, alt: "", loading: "lazy" }), el("span", { className: "cap" }, p.title), el("span", { className: "no" }, String(n))));
+    b.addEventListener("click", () => { show(n - 1); $("dlg").showModal(); });
+    li.append(b);
+  } else if (n === data.photos.length + 1) li.append(el("a", { className: "next", href: "#join" }, el("em", {}, String(n)), el("b", {}, t("yours")), el("span", {}, t("free"))));
+  else li.append(el("span", { className: "void" }, String(n)));
+  return li;
+}
+
+function draw() {
+  document.documentElement.lang = lang; document.title = t("title");
+  $("en").classList.toggle("on", lang === "en"); $("fr").classList.toggle("on", lang === "fr");
+  for (const e of document.querySelectorAll("[data-t]")) e.textContent = t(e.dataset.t);
+  for (const e of document.querySelectorAll("[data-href]")) e.href = `${e.dataset.href}?lang=${lang}`;
+  $("close").setAttribute("aria-label", t("close")); $("say").textContent = "";
+  $("mail").href = `mailto:${MAIL}?subject=${encodeURIComponent(t("subject"))}&body=${encodeURIComponent(t("body").replace(/\n/g, "\r\n"))}`;
+  if (!data) return;
+  const any = data.theme && data.photos.some((p) => !p.removed && p.theme === data.theme.id);
+  $("theme").hidden = !data.theme; $("theme").disabled = !any;
+  if (data.theme) $("themeName").textContent = data.theme[lang];
+  $("themeTxt").hidden = !any; $("themeTxt").textContent = t(themed ? "themeOff" : "themeOn"); $("theme").setAttribute("aria-pressed", themed);
+  // Newest sheet first; a full sheet opens the next one, so there is always a free place.
+  const sheets = Math.floor(data.photos.length / PER_SHEET) + 1, boards = [];
+  for (let s = sheets; s >= 1; s--) {
+    const first = (s - 1) * PER_SHEET, have = data.photos.slice(first, first + PER_SHEET).filter((p) => !p.removed).length;
+    const grid = el("ul", { className: "grid" + (themed ? " theme" : "") });
+    grid.innerHTML = '<svg class="under" viewBox="24 24 60 60" aria-hidden="true"><use href="#logo" opacity=".22"/></svg>';
+    for (let i = 1; i <= PER_SHEET; i++) grid.append(slot(first + i, i));
+    boards.push(el("div", { className: "board" }, el("div", { className: "bar" }, el("h2", {}, t("sheet", s)), el("p", {}, t(have === 1 ? "count1" : "count", have, PER_SHEET))), el("div", { className: "sheet" }, grid)));
+  }
+  $("wall").replaceChildren(...boards);
+  if ($("dlg").open) show(cur);
+}
+
+function show(i) {
+  cur = i; const p = data.photos[i];
+  $("di").src = `${WALL}${p.id}.thumb.jpg`; $("di").alt = p.title; $("dn").textContent = i + 1; $("dt").textContent = p.title; $("ds").textContent = day(p.sealed);
+  $("facts").replaceChildren(...[["by", p.name], ["place", p.place], ["taken", day(p.taken)], ["sealedOn", day(p.sealed)]].filter((r) => r[1]).map(([k, v]) => el("div", {}, el("dt", {}, t(k)), el("dd", {}, v))));
+  $("verify").href = `./?wall=${encodeURIComponent(p.id)}&lang=${lang}`;
+  $("mv").hidden = shown().length < 2;
+}
+function step(d) { const s = shown(); show(s[(s.indexOf(cur) + d + s.length) % s.length]); }
+
+for (const l of ["en", "fr"]) $(l).addEventListener("click", () => { lang = l; draw(); });
+$("theme").addEventListener("click", () => { themed = !themed; draw(); if (themed) $("wall").scrollIntoView(); });
+$("prev").addEventListener("click", () => step(-1)); $("nextp").addEventListener("click", () => step(1));
+$("close").addEventListener("click", () => $("dlg").close());
+$("dlg").addEventListener("click", (e) => { if (e.target === $("dlg")) $("dlg").close(); });
+$("dlg").addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(t("body")); $("say").textContent = t("copied", MAIL); } catch (_) { $("say").textContent = t("copyFail", MAIL); }
+});
+draw();
+fetch(WALL + "photos.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => { data = d; draw(); if (location.hash === "#join") $("join").scrollIntoView(); }).catch(() => { $("err").textContent = t("loadErr"); });
+</script>
+</body>
+</html>
