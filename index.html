@@ -52,6 +52,10 @@
   .brand small { font: 700 13px var(--narrow); text-transform: uppercase; letter-spacing: .08em; color: var(--purple); }
   .nav-right { display: flex; align-items: center; gap: 12px; }
   header a { font-weight: 600; font-size: 14px; text-decoration: none; }
+  header .wall-nav { flex: none; padding: 6px 14px; border: 1.5px solid var(--purple); border-radius: 999px; background: var(--purple); color: #fff; white-space: nowrap; }
+  .lang-switch { flex: none; }
+  @media (max-width: 520px) { header a[href="#how"] { display: none; } }
+  @media (max-width: 370px) { .brand small { display: none; } }
   .lang-switch { display: inline-flex; border: 1.5px solid var(--outline); border-radius: 999px; background: rgba(246,241,249,.9); overflow: hidden; }
   .lang-switch button { border: 0; background: transparent; color: var(--muted); font: 700 12px var(--narrow); letter-spacing: .08em; padding: 5px 10px; cursor: pointer; }
   .lang-switch button.on { background: var(--purple); color: #fff; }
@@ -222,6 +226,7 @@
     </div>
     <div class="nav-right">
       <a href="#how" data-i18n="howTitle"></a>
+      <a id="wallNav" class="wall-nav" href="wall.html" data-i18n="wallNav"></a>
       <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" id="langEn" class="on">EN</button>
         <button type="button" id="langFr">FR</button>
@@ -392,6 +397,7 @@ const I18N = {
     demoReal: "Try a real proof",
     demoTamper: "Tamper 1 byte",
     demoErr: "Could not load the sample proof.",
+    wallNav: "The wall",
     wallLink: "See the wall of proven photos",
     wallErr: "This photo could not be loaded. It may have been removed from the wall.",
     checking: "Checking…",
@@ -556,6 +562,7 @@ const I18N = {
     demoReal: "Tester une vraie preuve",
     demoTamper: "Modifier 1 octet",
     demoErr: "Impossible de charger la preuve exemple.",
+    wallNav: "Le mur",
     wallLink: "Voir le mur des photos prouvées",
     wallErr: "Cette photo n'a pas pu être chargée. Elle a peut-être été retirée du mur.",
     checking: "Vérification…",
@@ -716,7 +723,7 @@ const t = (key, ...args) => (I18N[lang][key] ?? I18N.en[key] ?? key).replace(/\{
 
 function applyLang() {
   document.documentElement.lang = lang;
-  document.getElementById("wallLink").href = "wall.html?lang=" + lang;
+  for (const id of ["wallLink", "wallNav"]) document.getElementById(id).href = "wall.html?lang=" + lang;
   const enBtn = document.getElementById("langEn");
   const frBtn = document.getElementById("langFr");
   if (enBtn && frBtn) { enBtn.classList.toggle("on", lang === "en"); frBtn.classList.toggle("on", lang === "fr"); }
