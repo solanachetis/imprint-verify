@@ -231,8 +231,8 @@
   <main>
     <h1 data-i18n="heroTitle"></h1>
     <p class="lead" data-i18n="heroLead"></p>
-    <!-- No store page exists yet: a non-clickable "coming soon" badge. When the app is live, turn this span into
-         <a href="the real dApp Store link"> and change the two texts; never link before the page is real. -->
+    <!-- The app is on the store, but no verified link to its page yet: a non-clickable badge. Once known, turn this span into
+         <a href="the real dApp Store link">; never link to an unverified page. -->
     <p class="store">
       <span class="badge" aria-disabled="true">
         <svg width="26" height="26" viewBox="24 24 60 60" aria-hidden="true">
@@ -245,7 +245,7 @@
     <div class="stage">
       <section id="drop" aria-labelledby="dropTitle">
         <p id="dropTitle"><b data-i18n="dropTitle"></b></p>
-        <p class="hint">imprint-….jpg + imprint-….proof.json<br>or a dossier .zip</p>
+        <p class="hint">imprint-….jpg + imprint-….proof.json<br><span data-i18n="dropZip"></span></p>
         <div class="btns">
           <button type="button" class="btn primary" id="pick" data-i18n="pick"></button>
         </div>
@@ -384,7 +384,8 @@ const I18N = {
     heroLead: "Drop an Imprint proof: the photo and its .proof.json file, or a dossier's .zip. Everything is checked right here in your browser. Nothing is uploaded; only the transaction signature is looked up on Solana.",
     dropTitle: "Drop the files here",
     pick: "Choose files",
-    storeSmall: "Coming soon on the", storeBig: "Solana dApp Store",
+    dropZip: "or a dossier .zip",
+    storeSmall: "Available on the", storeBig: "Solana dApp Store",
     demoLabel: "No Imprint proof handy? Try a real Seeker photo (no GPS)",
     demoReal: "Try a real proof",
     demoTamper: "Tamper 1 byte",
@@ -545,7 +546,8 @@ const I18N = {
     heroLead: "Déposez une preuve Imprint : la photo et son fichier .proof.json, ou le .zip d'un dossier. Tout est vérifié ici dans votre navigateur. Rien n'est envoyé sur un serveur ; seule la signature de transaction est vérifiée sur Solana.",
     dropTitle: "Déposez les fichiers ici",
     pick: "Choisir des fichiers",
-    storeSmall: "Bientôt sur le", storeBig: "Solana dApp Store",
+    dropZip: "ou le .zip d'un dossier",
+    storeSmall: "Disponible sur le", storeBig: "Solana dApp Store",
     demoLabel: "Pas de preuve sous la main ? Essayez une vraie photo Seeker (sans GPS)",
     demoReal: "Tester une vraie preuve",
     demoTamper: "Modifier 1 octet",
