@@ -175,7 +175,10 @@ dialog::backdrop { background: rgba(24,16,52,.74); } dialog[open] { animation: u
 // "Check the proof" opens the verifier (./?wall=<id>), the only place where the five checks run.
 // Wall photos are not in this repository: they live in Cloudflare R2, so a removed photo is really deleted.
 // On this computer (localhost) the local wall/ folder is used instead.
-const WALL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "wall/" : "https://photos.imprintproof.app/";
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const WALL = LOCAL ? "wall/" : "https://photos.imprintproof.app/";
+// The app (2.2.0) opens this site through its old GitHub Pages address, which may not read the photos: go to the real one.
+if (!LOCAL && location.hostname !== "imprintproof.app") location.replace("https://imprintproof.app/wall" + location.search + location.hash);
 const MAIL = "solanachetis@gmail.com";
 const PER_SHEET = 36, BIG = [2, 9, 15, 20];
 const I18N = {
