@@ -215,8 +215,6 @@ const I18N = {
     limits: "Une preuve montre ce que le téléphone a enregistré et quand. Elle ne dit pas si la scène a été jouée.",
     privacy: "Confidentialité", terms: "Conditions d'utilisation", sealed: "Scellée", taken: "Prise le", sealedOn: "Scellée le", by: "Par", place: "Lieu",
     verify: "Vérifier la preuve", verifyNote: "Le vérificateur fait les cinq contrôles dans votre navigateur.", prev: "Précédente", next: "Suivante", close: "Fermer", loadErr: "Le mur n'a pas pu être chargé. Rechargez la page.",
-    subject: "Une photo pour le mur Imprint",
-    body: "Titre de la photo :\nPrénom ou pseudo à afficher (facultatif) :\nVille à afficher (facultatif) :\n\nJe joins la photo (.jpg) et sa preuve (.proof.json).\n\nJ'ai 18 ans ou plus, j'ai pris cette photo et j'accepte que la photo, sa preuve et l'adresse publique de mon wallet soient publiées sur imprintproof.app. Je peux demander son retrait à tout moment.",
   },
 };
 const $ = (id) => document.getElementById(id);
@@ -250,7 +248,8 @@ function draw() {
   for (const e of document.querySelectorAll("[data-t]")) e.textContent = t(e.dataset.t);
   for (const e of document.querySelectorAll("[data-href]")) e.href = `${e.dataset.href}?lang=${lang}`;
   $("close").setAttribute("aria-label", t("close")); $("say").textContent = "";
-  $("mail").href = `mailto:${MAIL}?subject=${encodeURIComponent(t("subject"))}&body=${encodeURIComponent(t("body").replace(/\n/g, "\r\n"))}`;
+  // The message itself is always in English, whatever the language of the page.
+  $("mail").href = `mailto:${MAIL}?subject=${encodeURIComponent(I18N.en.subject)}&body=${encodeURIComponent(I18N.en.body.replace(/\n/g, "\r\n"))}`;
   if (!data) return;
   const any = data.theme && data.photos.some((p) => !p.removed && p.theme === data.theme.id);
   $("theme").hidden = !data.theme; $("theme").disabled = !any;
@@ -285,7 +284,7 @@ $("close").addEventListener("click", () => $("dlg").close());
 $("dlg").addEventListener("click", (e) => { if (e.target === $("dlg")) $("dlg").close(); });
 $("dlg").addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
 $("copy").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(t("body")); $("say").textContent = t("copied", MAIL); } catch (_) { $("say").textContent = t("copyFail", MAIL); }
+  try { await navigator.clipboard.writeText(I18N.en.body); $("say").textContent = t("copied", MAIL); } catch (_) { $("say").textContent = t("copyFail", MAIL); }
 });
 draw();
 fetch(WALL + "photos.json", { cache: "no-cache" }).then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => { data = d; draw(); if (location.hash === "#join") $("join").scrollIntoView(); }).catch(() => { $("err").textContent = t("loadErr"); });
